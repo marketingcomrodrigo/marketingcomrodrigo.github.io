@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise do perfil no Google · Rodrigo Veiga</title>
+<meta name="description" content="Veja o que está certo, fraco e faltando no seu perfil do Google, com a conta aberta item por item.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Análise do perfil no Google">
+<meta property="og:description" content="O que está certo, fraco e faltando no seu perfil do Google, com a conta aberta item por item.">
+<link rel="icon" href="data:,">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F4F1E8;color:#101C24;line-height:1.55;padding:20px 16px 48px}
+.wrap{max-width:640px;margin:0 auto}
+.selo{display:inline-block;background:#101C24;color:#B4F73C;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(26px,7vw,38px);line-height:1.12;margin:14px 0 6px;letter-spacing:-.01em}
+.meta{color:#5F6672;font-size:15px}
+.foto{width:100%;max-height:280px;object-fit:cover;border-radius:16px;border:1px solid #101C24;margin-top:16px}
+.card{background:#FFFDF6;border:1px solid #DCD7C6;border-radius:16px;padding:20px;margin-top:16px}
+.card h2{font-size:19px;margin-bottom:6px}
+.sub{color:#5F6672;font-size:14px;margin-bottom:12px}
+.saude{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.medidor{width:128px;height:128px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.medidor i{width:96px;height:96px;border-radius:50%;background:#FFFDF6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.medidor b{font-size:34px;line-height:1}
+.medidor span{font-size:11px;color:#5F6672;font-weight:700;letter-spacing:.08em}
+.resumo{flex:1;min-width:200px}
+.resumo .rot{font-size:18px;font-weight:800}
+.resumo p{font-size:14.5px;margin-top:4px}
+.conta{font-size:13.5px;font-weight:700;margin-top:8px}
+.contadores{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.contadores span{font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 11px;border:1px solid #DCD7C6;background:#fff}
+.check{border:1px solid #DCD7C6;border-radius:12px;background:#fff;margin-top:8px}
+.check summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;min-height:48px}
+.check summary::-webkit-details-marker{display:none}
+.check .ic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.check.ok .ic{background:#2E7D32}.check.fraco .ic{background:#E0B84C;color:#101C24}.check.faltando .ic{background:#C0392B}
+.check.nao-verificado .ic{background:#CFC9B6;color:#5F6672}
+.check .ct{flex:1;font-weight:700;font-size:15px}
+.check .pts{font-size:11.5px;font-weight:800;border:1px solid #DCD7C6;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.check .corpo{padding:0 14px 14px 50px;font-size:14.5px;color:#333}
+.check .corpo p{margin-top:6px}
+.check .corpo b.rotulo{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5F6672}
+.metodologia p{font-size:14.5px;margin-top:8px}
+.metodologia ul{margin:8px 0 0 18px;font-size:14.5px}
+.metodologia li{margin-top:4px}
+.conc{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;padding:8px 0;border-bottom:1px dashed #DCD7C6}
+.conc:last-of-type{border-bottom:none}
+.barra-rot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;margin-top:12px}
+.barra{height:14px;background:#E7E1CF;border-radius:99px;overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;border-radius:99px}
+.alerta{margin-top:14px;background:#FDF6E3;border:1px solid #E0B84C;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.alerta.ok{background:#EAF4EC;border-color:#2E7D32}
+.abas button{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1.5px solid #101C24;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 10px 0;background:#fff;color:#101C24;font-family:inherit}
+.abas button[aria-pressed="true"]{background:#101C24;color:#B4F73C}
+.cenario{background:#101C24;color:#F4F1E8;border-radius:14px;padding:18px}
+.cenario b{display:block;font-size:30px;color:#B4F73C;line-height:1.1}
+.cenario span{font-size:14.5px}
+.cta{margin-top:20px;background:#101C24;border-radius:16px;padding:22px;color:#F4F1E8}
+.cta h2{font-size:21px;line-height:1.25}
+.cta p{font-size:14.5px;color:rgba(244,241,232,.8);margin:8px 0 16px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:56px;background:#B4F73C;color:#101C24;font-weight:900;font-size:16.5px;border-radius:12px;text-decoration:none;padding:14px 18px;text-align:center}
+footer{margin-top:22px;color:#5F6672;font-size:12.5px;text-align:center}
+.estado{max-width:640px;margin:40px auto;text-align:center;color:#5F6672;font-size:15px}
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin-top:14px}
+.pilar-rot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.pilar-rot small{color:#5F6672;font-size:11.5px}
+.pilar-rot>b{font-size:19px}
+.pilar-barra{height:10px;background:#E7E1CF;border-radius:99px;overflow:hidden;margin-top:4px}
+.pilar-barra i{display:block;height:100%;border-radius:99px}
+.pilar-cob{font-size:11.5px;color:#5F6672;margin-top:3px}
+.pilar-tit{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin:16px 0 4px}
+.pilar-tit span{color:#5F6672;font-weight:600;text-transform:none;letter-spacing:0}
+.check .fonte{font-size:12px;color:#8A6D00}
+.correcao{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #DCD7C6}
+.correcao:last-child{border-bottom:none}
+.correcao span{font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:99px;padding:4px 10px;flex:none;margin-top:1px;border:1px solid #101C24}
+.correcao.alta span{background:#C0392B;color:#fff;border-color:#C0392B}
+.correcao.media span{background:#FFF3CD;color:#8A6D00;border-color:#E0B84C}
+.correcao.baixa span{background:#FBF8ED;color:#5F6672;border-color:#DCD7C6}
+.correcao p{font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpis>div{border:1px solid #DCD7C6;border-radius:12px;background:#fff;padding:10px 12px}
+.kpis span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5F6672}
+.kpis b{font-size:19px;line-height:1.15}
+.dist-linha{display:flex;align-items:center;gap:10px;font-size:13px;margin-top:7px}
+.dist-linha span{font-weight:800;width:30px;flex:none}
+.dist-linha .barra{flex:1;margin-top:0}
+.dist-linha b{font-size:12px;white-space:nowrap}
+.fato{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed #DCD7C6;font-size:14px}
+.fato:last-child{border-bottom:none}
+.fato span{color:#5F6672}
+.item-simples{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #DCD7C6}
+.item-simples:last-child{border-bottom:none}
+.item-simples .ic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.item-simples.ok .ic{background:#2E7D32}.item-simples.fraco .ic{background:#E0B84C;color:#101C24}
+.item-simples.faltando .ic{background:#C0392B}.item-simples.nao-verificado .ic{background:#CFC9B6;color:#5F6672}
+.item-simples b{display:block;font-size:15px}
+.item-simples p{font-size:14.5px;color:#333;margin-top:2px}
+.como-calculamos summary{cursor:pointer;font-weight:800;font-size:16px;min-height:48px;display:flex;align-items:center}
+.frase-topo{font-size:16.5px;line-height:1.6}
+.frase-topo b{color:#101C24}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <p class="estado">Carregando a análise…</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var app = document.getElementById("app");
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+  function fmtNota(n){ return n == null ? "—" : Number(n).toFixed(1).replace(".", ","); }
+  function erro(msg){
+    app.innerHTML = '<span class="selo">Análise do seu perfil no Google</span>'
+      + '<h1>Não consegui abrir esta análise</h1>'
+      + '<p class="meta">' + esc(msg) + '</p>'
+      + '<section class="cta"><h2>Quer saber onde você está perdendo venda sem perceber?</h2>'
+      + '<p>Eu faço um diagnóstico das suas vendas pelo WhatsApp e te mostro, com calma, o que corrigir primeiro.</p>'
+      + '<a href="https://ig.me/m/marketingcomrodrigo" target="_blank" rel="noopener">Falar com o Rodrigo</a></section>'
+      + '<footer>Rodrigo Veiga · @marketingcomrodrigo</footer>';
+  }
+  var token = new URLSearchParams(location.search).get("t") || "";
+  if (!/^[A-Za-z0-9]{16,40}$/.test(token)) {
+    erro("O link parece incompleto. Confira se você copiou o endereço inteiro, ou peça o link de novo para o Rodrigo.");
+    return;
+  }
+  var url = "https://vmviavkutxaiwiwovivg.supabase.co/storage/v1/object/public/analises-publicas/"
+    + encodeURIComponent(token) + ".json";
+  fetch(url, { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("nao-encontrada"); return r.json(); })
+    .then(render)
+    .catch(function(){
+      erro("Esta análise não foi encontrada ou saiu do ar. Peça o link atualizado para o Rodrigo.");
+    });
+
+  function render(a){
+    document.title = "Análise do perfil no Google · " + a.nome;
+    var saude = a.saude == null ? 0 : a.saude;
+    var cor = a.saude == null ? "#5F6672" : saude >= 75 ? "#2E7D32" : saude >= 50 ? "#B8860B" : "#C0392B";
+    var rotulo = a.saude == null ? "sem dados suficientes para pontuar"
+      : saude >= 75 ? "perfil bem cuidado"
+      : saude >= 50 ? "perfil com furos importantes" : "perfil fraco, perdendo cliente";
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    var ordem = { "faltando":0, "fraco":1, "ok":2, "nao-verificado":3 };
+    var verificados = checks.filter(function(c){ return c.pontos != null; })
+      .sort(function(x,y){ return (ordem[x.estado]-ordem[y.estado]) || (y.peso-x.peso); });
+    var naoVerificados = checks.filter(function(c){ return c.pontos == null; });
+    var faltando = verificados.filter(function(c){ return c.estado === "faltando"; }).length;
+    var fracos = verificados.filter(function(c){ return c.estado === "fraco"; }).length;
+    var certos = verificados.filter(function(c){ return c.estado === "ok"; }).length;
+    var icone = { "ok":"✓", "fraco":"!", "faltando":"✕", "nao-verificado":"?" };
+    var pontos = a.pontos || { ganhos:0, verificaveis:0, verificados:verificados.length, total:checks.length };
+
+    function textoSimples(c){
+      var comp = a.comparacao;
+      var ok = c.estado === "ok", fraco = c.estado === "fraco";
+      switch (c.titulo){
+        case "Categoria principal":
+          return ok ? "O Google sabe o que você faz: " + (a.categoria || "categoria certa no perfil") + "."
+            : "Seu perfil não diz direito o que o seu negócio faz. Quem procura o seu ramo pode nem encontrar você.";
+        case "Categorias adicionais":
+          return ok ? "Você também aparece nas buscas vizinhas do seu ramo."
+            : fraco ? "Você aparece em poucas buscas vizinhas do seu ramo. Concorrente que anuncia mais serviços aparece mais."
+            : "Você só aparece na busca principal do seu ramo. Quem procura o serviço ao lado encontra o concorrente.";
+        case "Descrição do negócio":
+          return ok ? "Seu perfil explica o que o seu negócio faz."
+            : "Seu perfil não explica o que o seu negócio faz. O cliente lê, não entende e chama o próximo.";
+        case "Atributos do perfil":
+          return ok ? "Detalhes práticos (pagamento, acessibilidade e afins) estão informados."
+            : "Faltam detalhes práticos no seu perfil (pagamento, acessibilidade, estacionamento). O cliente fica na dúvida e não chama.";
+        case "Volume de avaliações":
+          if (comp && comp.avaliacoesFrente > comp.avaliacoesDele)
+            return "Você tem só " + comp.avaliacoesDele + " avaliações. Na mesma pesquisa, os 3 com mais avaliações têm média de "
+              + comp.avaliacoesFrente + ". Quem está escolhendo compara esse número e tende a chamar quem parece mais procurado.";
+          return ok ? "Sua quantidade de avaliações está no nível de quem foi encontrado na mesma pesquisa."
+            : "Poucas avaliações perto de quem foi encontrado na mesma pesquisa. O cliente compara e chama o outro.";
+        case "Nota no Google":
+          return ok ? "Sua nota é " + fmtNota(a.nota) + ": quem lê, confia."
+            : "Sua nota é " + fmtNota(a.nota) + ": abaixo do que o cliente espera, muita gente nem abre o seu perfil.";
+        case "Avaliações negativas sob controle":
+          return ok ? "Pouca avaliação ruim no meio das boas."
+            : "Muita avaliação de 1 e 2 estrelas. Quem lê os comentários antes de chamar desiste.";
+        case "Nome do negócio":
+          return ok ? "Nome claro no perfil, igual ao da fachada."
+            : "Nome do perfil confuso ou faltando. O cliente não reconhece e passa direto.";
+        case "Endereço completo":
+          return ok ? "Endereço completo: quem está perto encontra você e chega."
+            : fraco ? "Endereço pela metade. Quem está perto pode não encontrar você, e quem encontra pode se perder."
+            : "Sem endereço no perfil. Quem procura perto nem fica sabendo que você existe.";
+        case "Telefone no perfil":
+          return ok ? "Telefone visível: o cliente liga ou chama no WhatsApp na hora."
+            : "Sem telefone no perfil. Quem quer resolver agora chama o concorrente.";
+        case "Horário de funcionamento":
+          return ok ? "Horário informado: o cliente sabe quando você está aberto."
+            : fraco ? "Horário informado só em parte da semana. Nos outros dias, o Google pode mostrar você como fechado."
+            : "Sem horário no perfil. O Google pode mostrar você como fechado e o cliente vai para o próximo.";
+        case "Horários especiais (feriados)":
+          return ok ? "Horário de feriado informado."
+            : "Sem horário de feriado. Cliente batendo na sua porta fechada vira avaliação ruim.";
+        case "Perfil reivindicado pelo dono":
+          return ok ? "Você controla o seu perfil: pode corrigir informação e responder avaliação."
+            : "Você não controla o seu perfil. Qualquer pessoa pode sugerir alteração e você nem fica sabendo.";
+        case "Site ligado ao perfil":
+          return ok ? "Site ligado ao perfil: o cliente vê serviço e preço organizado."
+            : fraco ? "O link do seu perfil vai para rede social, não para um site. O cliente não vê serviço e preço organizado."
+            : "Sem site ligado ao perfil. Quem acha você no Google não tem para onde ir além de ligar.";
+        case "Marcação de origem no link do site (UTM)":
+          return ok ? "Dá para saber quantos clientes vieram do Google."
+            : "Não dá para saber quantos clientes vieram do Google. Sem medir, é chute.";
+        case "Faixa de preço no perfil":
+          return "Faixa de preço visível: o cliente decide sem precisar perguntar.";
+        case "Fotos do negócio":
+          return ok ? "Fotos reais no perfil: o cliente confia antes de chamar."
+            : fraco ? "Pouca foto no perfil. Quem está escolhendo quer ver a fachada e o trabalho antes de chamar."
+            : "Perfil sem foto parece abandonado. O cliente escolhe quem mostra o trabalho.";
+        case "Postagens no perfil":
+          return "Postagem recente mostra negócio vivo para quem está decidindo.";
+        default:
+          return c.detalhe;
+      }
+    }
+    function itemSimples(c){
+      var titulo = c.titulo === "Marcação de origem no link do site (UTM)"
+        ? "Saber de onde veio o cliente" : c.titulo;
+      return '<div class="item-simples ' + esc(c.estado) + '">'
+        + '<span class="ic" aria-hidden="true">' + (icone[c.estado] || "?") + '</span>'
+        + '<div><b>' + esc(titulo) + '</b><p>' + esc(textoSimples(c)) + '</p></div></div>';
+    }
+    function checkContaHtml(c){
+      var pts = c.pontos == null
+        ? "não verificado · fora da conta (peso " + c.peso + ")"
+        : c.pontos + " de " + c.peso + " pontos";
+      return '<details class="check ' + esc(c.estado) + '">'
+        + '<summary><span class="ic" aria-hidden="true">' + (icone[c.estado] || "?") + '</span>'
+        + '<span class="ct">' + esc(c.titulo) + '</span>'
+        + '<span class="pts">' + esc(pts) + '</span></summary>'
+        + '<div class="corpo">'
+        + '<p><b class="rotulo">Dado usado</b><br>' + esc(c.dado) + '</p>'
+        + '<p><b class="rotulo">Por que importa</b><br>' + esc(c.detalhe) + '</p>'
+        + (c.fonte ? '<p class="fonte">Fonte do peso: ' + esc(c.fonte) + '</p>' : '')
+        + '</div></details>';
+    }
+
+    var meta = [a.categoria, a.local].filter(Boolean).join(" · ");
+    if (a.nota != null) meta += (meta ? " · " : "") + "nota " + fmtNota(a.nota)
+      + (a.avaliacoes != null ? " com " + a.avaliacoes + " avaliações" : "");
+
+    var html = '<span class="selo">Análise do perfil no Google</span>'
+      + '<h1>' + esc(a.nome) + '</h1>'
+      + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '')
+      + (a.foto ? '<img class="foto" src="' + esc(a.foto) + '" alt="Foto de ' + esc(a.nome) + ' no Google" loading="lazy" onerror="this.remove()">' : '');
+
+    var compTopo = a.comparacao;
+    var fraseTopo = "";
+    if (a.nota != null && a.avaliacoes != null && compTopo && compTopo.avaliacoesFrente > compTopo.avaliacoesDele)
+      fraseTopo = "Você é bem avaliado: nota <b>" + fmtNota(a.nota) + "</b>. Mas tem só <b>"
+        + a.avaliacoes + " avaliações</b>, enquanto os 3 com mais avaliações da mesma pesquisa têm média de <b>"
+        + compTopo.avaliacoesFrente + "</b>. Quem procura compara esse número antes de chamar — e tende a chamar quem parece mais procurado. É ligação e visita que podem estar indo para o concorrente.";
+    else if (a.nota != null && a.avaliacoes != null)
+      fraseTopo = "Quando alguém procura o seu ramo, é isto que vê de você: nota <b>" + fmtNota(a.nota)
+        + "</b> com <b>" + a.avaliacoes + " avaliações</b>. Abaixo está, em palavras simples, o que está certo, o que está fraco e o que falta no seu perfil.";
+    else
+      fraseTopo = "Quando alguém procura o seu ramo no Google, é o seu perfil que decide se o cliente chama você ou o concorrente. Abaixo está, em palavras simples, o que está certo, o que está fraco e o que falta.";
+    html += '<section class="card"><h2>Quando alguém procura, é isto que vê de você</h2>'
+      + '<p class="frase-topo">' + fraseTopo + '</p>'
+      + '<div class="saude" style="margin-top:16px">'
+      + '<div class="medidor" role="img" aria-label="Seu perfil: '
+      + (a.saude == null ? "sem dados suficientes" : saude + " de 100")
+      + '" style="background:conic-gradient(' + cor + ' ' + (saude * 3.6) + 'deg,#E7E1CF 0deg)">'
+      + '<i><b>' + (a.saude == null ? "—" : saude) + '</b><span>DE 100</span></i></div>'
+      + '<div class="resumo"><div class="rot" style="color:' + cor + '">' + esc(rotulo) + '</div>'
+      + '<p>Este número resume o quanto o seu perfil está completo e bem cuidado, medido só com o que qualquer cliente enxerga. A conta completa está no fim da página, em “Como calculamos”.</p>'
+      + '<div class="contadores"><span>✓ ' + certos + ' certo' + (certos === 1 ? "" : "s") + '</span>'
+      + '<span>! ' + fracos + ' fraco' + (fracos === 1 ? "" : "s") + '</span>'
+      + '<span>✕ ' + faltando + ' faltando</span></div>'
+      + '</div></div></section>';
+
+    var pilares = Array.isArray(a.pilares) ? a.pilares : [];
+
+    if (verificados.length) {
+      var segurando = verificados.filter(function(c){ return c.estado !== "ok"; });
+      var certosLista = verificados.filter(function(c){ return c.estado === "ok"; });
+      if (segurando.length)
+        html += '<section class="card"><h2>O que está segurando o seu perfil</h2>'
+          + '<p class="sub">Do mais urgente para o menos urgente, em palavras simples.</p>'
+          + segurando.map(itemSimples).join("") + '</section>';
+      if (certosLista.length)
+        html += '<section class="card"><h2>O que já está certo</h2>'
+          + certosLista.map(itemSimples).join("") + '</section>';
+    } else {
+      html += '<section class="card"><h2>O que o cliente enxerga</h2>'
+        + '<p class="sub">Não foi possível ler os itens do seu perfil nesta análise, então nenhum número foi inventado. O diagnóstico abaixo resolve isso com você.</p></section>';
+    }
+
+    if (naoVerificados.length) {
+      html += '<section class="card"><h2>O que não deu para ver</h2>'
+        + '<p class="sub">Estes itens a informação pública não mostra. Não é falha sua comprovada: é limite da leitura.</p>'
+        + naoVerificados.map(function(c){
+            return '<div class="item-simples nao-verificado"><span class="ic" aria-hidden="true">?</span>'
+              + '<div><b>' + esc(c.titulo === "Marcação de origem no link do site (UTM)" ? "Saber de onde veio o cliente" : c.titulo)
+              + '</b><p>Não deu para ver na leitura pública do seu perfil.</p></div></div>';
+          }).join("") + '</section>';
+    }
+
+    var comp = a.comparacao;
+    if (comp && Array.isArray(comp.concorrentes) && comp.concorrentes.length && comp.termo) {
+      var maxAv = Math.max(comp.avaliacoesDele, comp.avaliacoesFrente, 1);
+      var pctDele = Math.max(3, Math.round(100 * comp.avaliacoesDele / maxAv));
+      var pctFrente = Math.max(3, Math.round(100 * comp.avaliacoesFrente / maxAv));
+      var faltam = Math.max(0, comp.avaliacoesFrente - comp.avaliacoesDele);
+      html += '<section class="card"><h2>Quem está pegando os clientes que você perde</h2>'
+        + '<p class="sub">Estes são os ' + comp.concorrentes.length + ' negócios com mais avaliações encontrados na pesquisa “'
+        + esc(comp.termo) + '”' + (comp.local ? ' em “' + esc(comp.local) + '”' : '')
+        + (comp.data ? ', em ' + esc(comp.data) : '')
+        + '. É o retrato daquela pesquisa, naquele dia — não é posição no Google. É o que o seu cliente compara antes de escolher onde comprar.</p>'
+        + comp.concorrentes.map(function(c){
+            return '<div class="conc"><span>' + esc(c.nome) + '</span><b>'
+              + c.avaliacoes + ' avaliações · nota ' + fmtNota(c.nota) + '</b></div>';
+          }).join("")
+        + '<div class="barra-rot"><span>' + esc(a.nome) + ' (você)</span><b>'
+        + comp.avaliacoesDele + ' avaliações · nota ' + fmtNota(comp.notaDele) + '</b></div>'
+        + '<div class="barra"><i style="width:' + pctDele + '%;background:#C0392B"></i></div>'
+        + '<div class="barra-rot"><span>Média dos ' + comp.concorrentes.length + ' acima</span><b>'
+        + comp.avaliacoesFrente + ' avaliações · nota ' + fmtNota(comp.notaFrente) + '</b></div>'
+        + '<div class="barra"><i style="width:' + pctFrente + '%;background:#2E7D32"></i></div>'
+        + (faltam > 0
+          ? '<p class="alerta">Faltam <b>' + faltam + ' avaliações</b> para você alcançar a média desses '
+            + comp.concorrentes.length + '. É essa diferença que o cliente vê antes de escolher onde comprar.</p>'
+          : '<p class="alerta ok">Você já está no nível de avaliações de quem foi encontrado na mesma pesquisa. O jogo agora é manter e cuidar dos outros pontos.</p>')
+        + '</section>';
+
+      if (faltam > 0) {
+        html += '<section class="card"><h2>Quanto tempo para alcançar?</h2>'
+          + '<p class="sub">Conta simples e honesta, só com avaliações: quantas avaliações novas por semana você consegue pedir para quem já comprou?</p>'
+          + '<div class="abas" id="abas">'
+          + [2,5,10].map(function(n){
+              return '<button type="button" data-por-semana="' + n + '" aria-pressed="' + (n === 5) + '">' + n + ' por semana</button>';
+            }).join("")
+          + '</div><div class="cenario" id="cenario"></div>'
+          + '<p class="sub" style="margin-top:12px">Avaliação não se compra nem se inventa: se pede para cliente de verdade, no momento certo. É um dos pontos que eu organizo no diagnóstico.</p>'
+          + '</section>';
+      }
+    }
+
+    var correcoes = Array.isArray(a.correcoes) ? a.correcoes : [];
+    if (correcoes.length) {
+      var rotPrio = { alta:"Primeiro", media:"Depois", baixa:"Quando der" };
+      html += '<section class="card"><h2>O que corrigir primeiro</h2>'
+        + '<p class="sub">Do que mais segura a sua venda para o que pode esperar. Comece pelo topo.</p>'
+        + correcoes.map(function(c){
+            return '<div class="correcao ' + esc(c.prioridade) + '"><span>' + esc(rotPrio[c.prioridade] || c.prioridade)
+              + '</span><p>' + esc(c.texto) + '</p></div>';
+          }).join("")
+        + '</section>';
+    }
+
+    var bench = a.benchmark;
+    if (bench && bench.totalLote > 1) {
+      html += '<section class="card"><h2>Você entre quem foi encontrado na mesma pesquisa</h2>'
+        + '<p class="sub">Contando só o número de avaliações, você ficou em <b>' + bench.posicao
+        + 'º entre os ' + bench.totalLote + ' encontrados</b>. Isso não é posição no Google, que muda com o termo buscado e o ponto da cidade: é o retrato daquela pesquisa.</p>';
+      if (Array.isArray(bench.categoriasGap) && bench.categoriasGap.length) {
+        html += '<h3 class="pilar-tit">Serviços que os concorrentes anunciam e você não</h3>'
+          + bench.categoriasGap.map(function(g){
+              return '<div class="fato"><span>' + esc(g.categoria) + '</span><b>anunciado por ' + g.usadaPor + ' de ' + g.total + ' concorrentes</b></div>';
+            }).join("")
+          + '<p class="sub" style="margin-top:8px">Quem procura por esses serviços encontra o concorrente, não você. E categoria só entra se o serviço for real: categoria inventada pode gerar suspensão do perfil.</p>';
+      }
+      html += '</section>';
+    }
+
+    var dist = a.distribuicao;
+    if (dist && typeof dist === "object") {
+      var totalDist = [1,2,3,4,5].reduce(function(s,e){ return s + (Number(dist[String(e)]) || 0); }, 0);
+      if (totalDist > 0) {
+        html += '<section class="card"><h2>Suas avaliações por estrela</h2>'
+          + [5,4,3,2,1].map(function(e){
+              var n = Number(dist[String(e)]) || 0;
+              var pct = Math.round(100*n/totalDist);
+              return '<div class="dist-linha"><span>' + e + '★</span>'
+                + '<div class="barra"><i style="width:' + Math.max(2,pct) + '%;background:'
+                + (e >= 4 ? "#2E7D32" : e === 3 ? "#E0B84C" : "#C0392B") + '"></i></div>'
+                + '<b>' + n + ' (' + pct + '%)</b></div>';
+            }).join("")
+          + '</section>';
+      }
+    }
+
+    var scSite = a.siteCheck;
+    if (scSite) {
+      function simNao(v){ return v == null ? "não deu para conferir" : v ? "sim" : "não achado na página"; }
+      html += '<section class="card"><h2>Seu site, conferido</h2>'
+        + '<p class="sub">Conferência feita na página inicial do site ligado ao perfil'
+        + (scSite.conferidoEm ? ', em ' + esc(String(scSite.conferidoEm).slice(0,10).split("-").reverse().join("/")) : '') + '.</p>'
+        + (scSite.ok
+          ? '<div class="fato"><span>Seu site abre</span><b>sim</b></div>'
+            + '<div class="fato"><span>Cadeado de segurança (HTTPS)</span><b>' + (scSite.https ? "sim" : "não") + '</b></div>'
+            + '<div class="fato"><span>Telefone do perfil na página</span><b>' + simNao(scSite.telefoneNaPagina) + '</b></div>'
+            + '<div class="fato"><span>Endereço na página</span><b>' + simNao(scSite.enderecoNaPagina) + '</b></div>'
+            + '<div class="fato"><span>Botão/link de WhatsApp</span><b>' + (scSite.whatsappNaPagina ? "sim" : "não achado na página") + '</b></div>'
+          : '<p class="alerta">Não foi possível verificar o site direito nesta conferência. ' + esc(scSite.motivo || "") + '</p>')
+        + '</section>';
+    }
+
+    var ordemPilar = ["Relevância","Reputação","Cadastro","Destaque","Conteúdo"];
+    var contaHtml = ordemPilar.map(function(nome){
+      var doPilar = checks.filter(function(c){ return c.pilar === nome; });
+      if (!doPilar.length) return "";
+      var pesoPilar = doPilar.reduce(function(s2,c){ return s2 + c.peso; }, 0);
+      return '<h3 class="pilar-tit">' + esc(nome) + ' <span>peso ' + pesoPilar + ' de 100</span></h3>'
+        + doPilar.map(checkContaHtml).join("");
+    }).join("");
+    if (!contaHtml) contaHtml = checks.map(checkContaHtml).join("");
+    html += '<details class="card metodologia como-calculamos"><summary>Como calculamos</summary>'
+      + '<p style="margin-top:10px">Sem caixa-preta e sem achismo: são <b>' + pontos.total + ' itens</b> em 5 pilares (Relevância 28, Reputação 30, Cadastro 24, Destaque 10, Conteúdo 8), somando 100. '
+      + (a.saude == null ? '' : 'Conta aberta: <b>' + pontos.ganhos + ' de ' + pontos.verificaveis + ' pontos verificáveis</b>, com ' + pontos.verificados + ' de ' + pontos.total + ' itens verificados. A nota é pontos ganhos ÷ pontos verificáveis.') + '</p>'
+      + (pilares.length
+        ? '<div class="pilares">' + pilares.map(function(pl){
+            var c = pl.nota == null ? "#5F6672" : pl.nota >= 75 ? "#2E7D32" : pl.nota >= 50 ? "#B8860B" : "#C0392B";
+            return '<div><div class="pilar-rot"><span><b>' + esc(pl.nome) + '</b> <small>peso ' + pl.peso + '</small></span>'
+              + '<b style="color:' + c + '">' + (pl.nota == null ? "—" : pl.nota) + '</b></div>'
+              + '<div class="pilar-barra"><i style="width:' + (pl.nota || 0) + '%;background:' + c + '"></i></div>'
+              + '<div class="pilar-cob">' + pl.verificados + ' de ' + pl.total + ' itens verificados neste pilar</div></div>';
+          }).join("") + '</div>'
+          + '<p>Relevância e Reputação pesam mais porque são o que mais influencia aparecer e ser escolhido. Conteúdo (fotos e postagens) pesa pouco: ele convence quem já achou você, não é o que faz você aparecer.</p>'
+        : '')
+      + '<ul>'
+      + '<li>Os pesos vêm de duas fontes declaradas item a item: o que o <b>Google</b> diz oficialmente (resultado local se baseia em relevância, distância e popularidade; ele não publica peso nenhum) e a pesquisa <b>Whitespark 2026</b>, com 47 especialistas pontuando 187 fatores (categoria principal é o fator nº 1, estar aberto no horário da busca o nº 5, categorias adicionais o nº 8, quantidade de avaliações o nº 9, fotos o nº 45 e postagens o nº 148).</li>'
+      + '<li>Onde não há fonte externa, o item diz <b>“decisão editorial nossa”</b>. É a nossa escolha assumida, não uma regra escondida do Google.</li>'
+      + '<li>Os limites são <b>relativos a quem foi encontrado na mesma pesquisa</b> (mediana e quartil superior dos concorrentes), não um número mágico igual para todo mundo: poucas avaliações é muito ou pouco dependendo da concorrência daquela busca.</li>'
+      + '<li>Só entra na conta o item que deu para verificar com informação pública do seu perfil. Item que não deu para verificar fica <b>fora da conta</b>: não ajuda nem atrapalha. A cobertura vai junto da nota: <b>' + pontos.verificados + ' de ' + pontos.total + ' itens verificados</b>.</li>'
+      + '<li>Isto <b>não é nota oficial do Google</b> e não promete posição em busca nenhuma. É um retrato honesto do quanto seu perfil está completo e bem cuidado.</li>'
+      + '</ul>'
+      + contaHtml
+      + '</details>';
+
+    html += '<section class="cta"><h2>Quer saber onde você está perdendo venda sem perceber?</h2>'
+      + '<p>Eu faço um diagnóstico das suas vendas pelo WhatsApp e te mostro, com calma, o que corrigir primeiro. Sem compromisso: você analisa e decide.</p>'
+      + '<a href="' + esc(a.ctaUrl || "https://ig.me/m/marketingcomrodrigo") + '" target="_blank" rel="noopener">Quero meu Diagnóstico de Vendas no WhatsApp</a></section>'
+      + '<footer>Análise feita a partir das informações públicas do perfil no Google'
+      + (a.geradoEm ? ' em ' + esc(a.geradoEm) : '') + '.<br>Rodrigo Veiga · @marketingcomrodrigo</footer>';
+
+    app.innerHTML = html;
+
+    var abas = document.getElementById("abas");
+    if (abas && comp) {
+      var faltamCalc = Math.max(0, comp.avaliacoesFrente - comp.avaliacoesDele);
+      var cenario = document.getElementById("cenario");
+      function mostra(porSemana){
+        var semanas = Math.ceil(faltamCalc / porSemana);
+        var meses = Math.max(1, Math.round(semanas / 4.33));
+        cenario.innerHTML = '<b>' + semanas + ' semanas</b><span>cerca de ' + meses
+          + (meses === 1 ? ' mês' : ' meses') + ' pedindo ' + porSemana
+          + ' avaliações por semana para alcançar as ' + faltamCalc + ' que faltam.</span>';
+        Array.prototype.forEach.call(abas.querySelectorAll("button"), function(b){
+          b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-por-semana")) === porSemana));
+        });
+      }
+      abas.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-por-semana]");
+        if (b) mostra(Number(b.getAttribute("data-por-semana")));
+      });
+      mostra(5);
+    }
+  }
+})();
+</script>
+</body>
+</html>
