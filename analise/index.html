@@ -306,7 +306,7 @@ footer{margin-top:22px;color:#5F6672;font-size:12.5px;text-align:center}
       ? a.desconhecidos
       : naoVerificados.map(function(c){
           return { titulo: c.titulo, tipo: c.motivoTipo || "coleta",
-            motivo: c.motivoTexto || "Não veio nesta coleta. Dá para completar buscando o seu perfil de novo com a leitura completa ligada." };
+            motivo: c.motivoTexto || "Não veio nesta coleta. Dá para completar buscando o seu perfil de novo com detalhe, contatos/redes e a amostra de avaliações em texto." };
         }).concat([
           { titulo:"Quantas pessoas buscaram, ligaram e pediram rota", tipo:"dono",
             motivo:"Esses números moram dentro do seu perfil, na área de quem administra. Nenhuma leitura pública entrega isso com honestidade: é o que eu confiro com você no Diagnóstico, com o seu acesso." },
@@ -320,8 +320,8 @@ footer{margin-top:22px;color:#5F6672;font-size:12.5px;text-align:center}
         dono:"Só quem administra o seu perfil enxerga"
       };
       var explicaTipo = {
-        coleta:"Estes itens faltaram porque a coleta foi feita antes de ligarmos a leitura completa. Não é falha sua: é limite da coleta, e dá para completar buscando o seu perfil de novo com tudo ligado.",
-        google:"Mesmo com a leitura completa ligada, o Google não mostrou estes itens publicamente para o seu perfil. Alguns detalhes ele só exibe para quem está logado. Não é falha comprovada sua.",
+        coleta:"Estes itens não vieram nesta coleta, antiga ou feita no padrão econômico de lote. Não é falha sua: é limite da coleta, e dá para completar buscando o seu perfil de novo, só ele, com detalhe, contatos/redes e a amostra de avaliações em texto.",
+        google:"Mesmo com detalhe do perfil e contatos/redes ligados, o Google não mostrou estes itens publicamente para o seu perfil. Alguns detalhes ele só exibe para quem está logado. Não é falha comprovada sua.",
         dono:"Estes números e avisos moram dentro do perfil, na área de quem administra. Nenhuma ferramenta pública entrega isso com honestidade — quem promete, está chutando. É exatamente o que eu confiro com você no Diagnóstico, com o seu acesso."
       };
       html += '<section class="card"><h2>O que não deu para ver — e por quê</h2>'
