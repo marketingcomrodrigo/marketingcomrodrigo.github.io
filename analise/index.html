@@ -187,6 +187,9 @@ footer{margin-top:22px;color:#5F6672;font-size:12.5px;text-align:center}
         case "Avaliações negativas sob controle":
           return ok ? "Pouca avaliação ruim no meio das boas."
             : "Muita avaliação de 1 e 2 estrelas. Quem lê os comentários antes de chamar desiste.";
+        case "Resposta às avaliações negativas":
+          return ok ? "Avaliação negativa tem a sua resposta: quem lê vê cuidado."
+            : "Avaliação negativa sem a sua resposta. Quem lê antes de chamar vê descaso e escolhe o concorrente.";
         case "Nome do negócio":
           return ok ? "Nome claro no perfil, igual ao da fachada."
             : "Nome do perfil confuso ou faltando. O cliente não reconhece e passa direto.";
@@ -299,14 +302,80 @@ footer{margin-top:22px;color:#5F6672;font-size:12.5px;text-align:center}
         + '<p class="sub">Não foi possível ler os itens do seu perfil nesta análise, então nenhum número foi inventado. O diagnóstico abaixo resolve isso com você.</p></section>';
     }
 
-    if (naoVerificados.length) {
-      html += '<section class="card"><h2>O que não deu para ver</h2>'
-        + '<p class="sub">Estes itens a informação pública não mostra. Não é falha sua comprovada: é limite da leitura.</p>'
-        + naoVerificados.map(function(c){
-            return '<div class="item-simples nao-verificado"><span class="ic" aria-hidden="true">?</span>'
-              + '<div><b>' + esc(c.titulo === "Marcação de origem no link do site (UTM)" ? "Saber de onde veio o cliente" : c.titulo)
-              + '</b><p>Não deu para ver na leitura pública do seu perfil.</p></div></div>';
-          }).join("") + '</section>';
+    var desconhecidos = Array.isArray(a.desconhecidos) && a.desconhecidos.length
+      ? a.desconhecidos
+      : naoVerificados.map(function(c){
+          return { titulo: c.titulo, tipo: c.motivoTipo || "coleta",
+            motivo: c.motivoTexto || "Não veio nesta coleta. Dá para completar buscando o seu perfil de novo com a leitura completa ligada." };
+        }).concat([
+          { titulo:"Quantas pessoas buscaram, ligaram e pediram rota", tipo:"dono",
+            motivo:"Esses números moram dentro do seu perfil, na área de quem administra. Nenhuma leitura pública entrega isso com honestidade: é o que eu confiro com você no Diagnóstico, com o seu acesso." },
+          { titulo:"Edição pendente e sugestões de alteração no perfil", tipo:"dono",
+            motivo:"Só quem administra o perfil enxerga o que está pendente de aprovação no Google. Entra no Diagnóstico, com o seu acesso." }
+        ]);
+    if (desconhecidos.length) {
+      var rotuloTipo = {
+        coleta:"Não veio nesta coleta — dá para completar",
+        google:"O Google não mostra isso publicamente",
+        dono:"Só quem administra o seu perfil enxerga"
+      };
+      var explicaTipo = {
+        coleta:"Estes itens faltaram porque a coleta foi feita antes de ligarmos a leitura completa. Não é falha sua: é limite da coleta, e dá para completar buscando o seu perfil de novo com tudo ligado.",
+        google:"Mesmo com a leitura completa ligada, o Google não mostrou estes itens publicamente para o seu perfil. Alguns detalhes ele só exibe para quem está logado. Não é falha comprovada sua.",
+        dono:"Estes números e avisos moram dentro do perfil, na área de quem administra. Nenhuma ferramenta pública entrega isso com honestidade — quem promete, está chutando. É exatamente o que eu confiro com você no Diagnóstico, com o seu acesso."
+      };
+      html += '<section class="card"><h2>O que não deu para ver — e por quê</h2>'
+        + '<p class="sub">Item que não deu para ver não conta contra você: fica fora da conta. Aqui está o motivo de cada um, sem chute.</p>';
+      ["coleta","google","dono"].forEach(function(tipo){
+        var doTipo = desconhecidos.filter(function(d){ return d.tipo === tipo; });
+        if (!doTipo.length) return;
+        html += '<h3 class="pilar-tit">' + esc(rotuloTipo[tipo]) + '</h3>'
+          + '<p class="sub">' + esc(explicaTipo[tipo]) + '</p>'
+          + doTipo.map(function(d){
+              return '<div class="item-simples nao-verificado"><span class="ic" aria-hidden="true">?</span>'
+                + '<div><b>' + esc(d.titulo) + '</b><p>' + esc(d.motivo) + '</p></div></div>';
+            }).join("");
+      });
+      html += '</section>';
+    }
+
+    var ex = a.extras;
+    if (ex) {
+      var linhasEx = [];
+      function linhaEx(rotulo, valor){ if (valor) linhasEx.push([rotulo, valor]); }
+      linhaEx("Serviços que você anuncia", ex.categorias && ex.categorias.length ? ex.categorias.join(", ") : "");
+      linhaEx("Descrição do seu negócio", ex.descricaoPresente == null ? ""
+        : ex.descricaoPresente ? "presente no perfil" : "ausente — o cliente lê e não entende o que você faz");
+      linhaEx("Quem controla o seu perfil", ex.reivindicado == null ? ""
+        : ex.reivindicado ? "você controla (perfil reivindicado)"
+          : "ninguém controla — qualquer pessoa pode sugerir alteração e você nem fica sabendo");
+      linhaEx("Fotos no perfil", ex.fotosQtd == null ? "" : ex.fotosQtd + " foto(s)");
+      linhaEx("Detalhes práticos informados", ex.atributos && ex.atributos.length
+        ? ex.atributos.slice(0,10).join(", ") : "");
+      linhaEx("Postagens suas no perfil", ex.postsQtd == null ? ""
+        : ex.postsQtd === 0 ? "nenhuma — perfil parado passa sensação de negócio fechado"
+          : ex.postsQtd + " postagem(ns)" + (ex.postMaisRecente ? ", a mais recente em " + ex.postMaisRecente : ""));
+      linhaEx("O que os clientes mais citam", ex.temas && ex.temas.length
+        ? ex.temas.slice(0,10).join(", ") : "");
+      linhaEx("Avaliações recentes lidas", ex.amostraQtd
+        ? ex.amostraQtd + " em texto, " + ex.negativasNaAmostra + " negativa(s), "
+          + ex.negativasSemResposta + " sem a sua resposta" : "");
+      if (ex.reclamacaoRepetida) linhaEx("Reclamação que se repete", ex.reclamacaoRepetida);
+      linhaEx("Perguntas de clientes no perfil", ex.perguntasTotal == null ? ""
+        : ex.perguntasTotal + " pergunta(s), " + ex.perguntasSemResposta + " sem resposta"
+          + (ex.perguntasExemplos && ex.perguntasExemplos.length
+            ? " — ex.: “" + ex.perguntasExemplos[0] + "”" : ""));
+      linhaEx("Horários de pico", ex.horariosPico && ex.horariosPico.length
+        ? ex.horariosPico.slice(0,7).join(" · ") : "");
+      linhaEx("Instagram achado", ex.instagram ? ex.instagram : "");
+      linhaEx("E-mail achado no seu site", ex.emailEncontrado ? "sim" : "");
+      if (linhasEx.length) {
+        html += '<section class="card"><h2>O seu perfil por inteiro</h2>'
+          + '<p class="sub">Tudo que a leitura pública do seu perfil entregou, em palavras simples.</p>'
+          + linhasEx.map(function(par){
+              return '<div class="fato"><span>' + esc(par[0]) + '</span><b>' + esc(par[1]) + '</b></div>';
+            }).join("") + '</section>';
+      }
     }
 
     var comp = a.comparacao;
